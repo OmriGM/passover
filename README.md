@@ -1,73 +1,106 @@
-# React + TypeScript + Vite
+# ניקיון פסח ✨ — Passover Cleaning Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A gamified Passover cleaning tracker built for families. Dark neon UI, sound effects, confetti celebrations, and a stopwatch to time your tasks. Designed to be projected on the living room TV for maximum fun.
 
-Currently, two official plugins are available:
+**Live app:** [resilient-pegasus-f829ef.netlify.app](https://resilient-pegasus-f829ef.netlify.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Screenshots
 
-## React Compiler
+### Home — Room Grid
+![Home screen with room cards](docs/screenshots/home.png)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Active Task with Stopwatch
+![Room expanded with active stopwatch](docs/screenshots/active-task.png)
 
-## Expanding the ESLint configuration
+### Room Expanded
+![Room with task list expanded](docs/screenshots/room-expanded.png)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Room-based task management** — 5 pre-loaded rooms (Kitchen, Living Room, Bedroom, Bathroom, Dining Room) with Hebrew task names
+- **Stopwatch per task** — start timing a task, see it live at the top of the screen
+- **Multiple concurrent tasks** — run stopwatches on several tasks at once
+- **Sound effects** — pop, ding, whoosh, fanfare, thud — all synthesized via Web Audio API (no files)
+- **Confetti celebrations** — canvas particle explosion when completing a timed task
+- **Add/remove rooms** — custom rooms with emoji and color picker
+- **Add/remove tasks** — per room, with completion tracking
+- **Progress tracking** — per-room and overall progress bars
+- **Completion time** — shows how long each task took after finishing
+- **Dark neon theme** — vibrant colors, glowing accents, floating particles
+- **TV optimized** — large fonts, big touch targets, RTL Hebrew support
+- **Mobile friendly** — responsive grid, all controls accessible without hover
+- **Persistent state** — everything saved to localStorage (survives refresh)
+- **Analytics** — Mixpanel integration for page views and task events
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Tech Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- React 18 + TypeScript
+- Vite
+- Tailwind CSS 4
+- Framer Motion
+- Web Audio API
+- Mixpanel
+- Netlify (hosting)
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20+
+- npm
+
+### Install & Run
+
+```bash
+git clone https://github.com/OmriGM/passover.git
+cd passover
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Build for Production
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
 ```
+
+Output goes to `dist/`.
+
+### Deploy to Netlify
+
+```bash
+npx netlify-cli deploy --prod --dir dist
+```
+
+## Project Structure
+
+```
+src/
+  App.tsx                    # Main app — state management, view routing
+  types.ts                   # TypeScript interfaces
+  index.css                  # Tailwind imports + custom animations
+  main.tsx                   # React entry point
+  components/
+    ActiveTaskCards.tsx       # Live stopwatch cards at the top
+    AddRoomModal.tsx          # Modal for adding custom rooms
+    CelebrationOverlay.tsx    # Confetti + victory text overlay
+    Confetti.tsx              # Canvas confetti renderer
+    RoomCard.tsx              # Expandable room card with task list
+  data/
+    defaultRooms.ts           # Pre-loaded rooms, tasks, colors, emojis
+  hooks/
+    useLocalStorage.ts        # Persistent state hook
+    useSound.ts               # Web Audio API sound effects
+    useStopwatch.ts           # Stopwatch logic
+  lib/
+    analytics.ts              # Mixpanel setup
+    confetti.ts               # Particle system engine
+```
+
+## Made by
+
+[Omri Grossman](https://www.linkedin.com/in/omri-grossman-58384511b/)
+
+!חג פסח שמח 🍷
